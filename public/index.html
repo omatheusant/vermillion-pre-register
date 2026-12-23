@@ -33,10 +33,12 @@
         <span>Vampiro<small>A Máscara</small></span>
       </a>
       <div class="tools">
-        <button id="sound" disabled type="button" aria-pressed="false" aria-label="Música de fundo">
-          <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="sound-label">Ativar som</span>
-        </button>
+        <audio id="music" loop preload="auto" src="/to-live-forever.mp3"></audio>
+        <div id="sound" role="group" aria-label="Volume da música">
+          <button type="button" aria-label="Diminuir volume" data-step="-5">−</button>
+          <output aria-label="Volume">22%</output>
+          <button type="button" aria-label="Aumentar volume" data-step="5">+</button>
+        </div>
         <a class="shortcut" href="#registro"><svg aria-hidden="true"><use href="#feather"/></svg><span>Pré-registro</span></a>
       </div>
     </header>
@@ -90,11 +92,6 @@
         <a class="cta" id="join" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#discord-icon"/></svg>Entrar no Discord</a>
         <button class="reset" type="button">Fazer outro pré-registro</button>
       </section>
-      <aside class="track" aria-label="Trilha sonora">
-        <iframe id="track" title="To Live Forever — Rik Schaffer" width="356" height="200"
-          allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <a id="track-link" href="https://www.youtube.com/watch?v=_6--0qHvhXw" target="_blank" rel="noopener noreferrer" hidden>Ouvir To Live Forever no YouTube ↗</a>
-      </aside>
     </main>
     <nav aria-label="Etapas da jornada">
       <ol>

@@ -35,4 +35,4 @@ Outras branches geram prévias. O armazenamento de cadastros está ligado soment
 
 ## Música
 
-A trilha usa o player oficial do YouTube para To Live Forever, de Rik Schaffer. O navegador tenta iniciar o som com volume de 22% e repete a tentativa ao interagir com o site se necessário. A pausa manual é respeitada entre etapas. O conteúdo do formulário continua disponível se o YouTube estiver bloqueado.
+To Live Forever toca em loop a partir do MP3 local. O volume começa em 22% e os botões de volume salvam a preferência no navegador. Quando o navegador bloqueia o áudio automático, a página tenta novamente na primeira interação.

@@ -43,7 +43,7 @@ export function site(file) {
   ) STRICT`)
   const insert = db.prepare('INSERT INTO registrations(discord,name) VALUES (?,?) ON CONFLICT(discord) DO NOTHING')
   const server = createServer(async (req,res)=>{
-    res.setHeader('content-security-policy',"default-src 'self'; img-src 'self' https://i.ytimg.com; script-src 'self' https://www.youtube.com; frame-src https://www.youtube.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'")
+    res.setHeader('content-security-policy',"default-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'")
     res.setHeader('x-content-type-options','nosniff')
     res.setHeader('referrer-policy','no-referrer')
     try {

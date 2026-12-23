@@ -42,15 +42,11 @@ header{justify-content:space-between;padding:clamp(12px,3svh,42px) 4.6vw 0;gap:1
 .shortcut{position:relative;border:1px solid #b892609c;padding:0 25px;font:600 13px var(--roman);color:#edd4ad;letter-spacing:.095em;text-transform:uppercase;background:#0e060987}
 .shortcut svg{width:19px;height:19px}
 .shortcut:hover{background:#541119aa;color:#fff4df}
-#sound{color:#e6d4be;font-size:13px;font-weight:500}
-#sound:hover{color:#fff}
-.waves{display:flex;gap:3px;align-items:center;height:26px;color:var(--gold)}
-.waves i{height:7px;width:2px;background:currentColor}
-.waves i:nth-child(2){height:14px;animation-delay:-.4s}
-.waves i:nth-child(3){height:22px;animation-delay:-.15s}
-.waves i:nth-child(4){height:11px;animation-delay:-.6s}
-#sound[aria-pressed=true] .waves i{animation-name:wave;animation-iteration-count:infinite;animation-duration:.85s}
-@keyframes wave{50%{transform:scaleY(.35)}}
+#sound{gap:0;color:var(--gold);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+#sound output{min-width:40px;text-align:center}
+#sound button{width:40px;height:44px;font-size:23px}
+#sound button:hover{color:#fff}
+#sound button:disabled{cursor:default;opacity:.5}
 main{display:flex;flex-direction:column;overflow:auto;min-width:0;padding:clamp(12px,2.4svh,40px) 0;scroll-padding:1em;scrollbar-width:thin;scrollbar-color:#977558 #10090d}
 main>section{margin-block:auto;flex:none}
 main:focus-visible{outline:1px solid var(--gold);outline-offset:-3px}
@@ -128,8 +124,8 @@ form .cta{margin-top:22px;font-size:13px}
 @media(max-width:720px){
  header{padding:max(12px,env(safe-area-inset-top)) 5vw 0;gap:6px}
  .brand{gap:3px}.brand img{width:41px;height:48px}.brand span{font-size:16px}.brand small{font-size:7px;margin-top:5px}
- .tools{gap:8px}#sound{min-width:40px}.waves{gap:2.5px}
- .sound-label,.shortcut svg{display:none}
+ .tools{gap:8px}#sound button{width:32px}#sound output{min-width:32px;font-size:11px}
+ .shortcut svg{display:none}
  .shortcut{padding:0 11px;min-height:41px;font-size:11px;letter-spacing:.04em}
  .scene::before{background-position:96% 35%;bottom:31%}
  .scene::after{background:linear-gradient(#090608ac,transparent 20%,#09060815 32%,#090608bc 51%,#090608 71%)}
@@ -233,26 +229,9 @@ form .cta{margin-top:22px;font-size:13px}
  input{padding-block:7px}
  .accept{line-height:1.3}
 }
-
-.track{position:absolute;right:4.6vw;bottom:calc(117px + 4svh);width:clamp(200px,25vw,356px);text-align:center}
-#track{width:100%;vertical-align:middle;border:0;box-shadow:0 0 0 1px #b8926080,0 5px 24px #0009}
-#track-link{color:var(--gold);font-size:13px}
-@media(max-width:720px),(max-height:540px){
-  .track{position:static;align-self:center;margin:14px auto 4px;width:min(90vw,356px);flex:none}
-  main>section:not(#inicio),#inicio{margin-block:auto}
+@media(max-width:400px){
+  .brand span{display:none}
+  .tools{gap:4px}
+  .shortcut{padding-inline:8px}
+  header{padding-inline:3vw}
 }
-@media(max-width:720px) and (min-height:740px){
-  main{padding-block:6px}
-  form,label{margin-top:10px}
-  input{padding-block:10px}
-  h2{margin-block:8px 10px;font-size:30px}
-  p,.rules,#registro p{line-height:1.36;font-size:16px}
-  .rules li{margin:7px 0}
-  .cta,form .cta{min-height:46px;margin-top:12px}
-}
-@media(min-width:540px) and (max-height:540px){
-  .track{position:absolute;right:3vw;width:200px;margin:0;top:50%;transform:translateY(-50%)}
-  main>section:not(#inicio),#registro,#inicio{width:calc(90vw - 200px);margin-left:4vw}
-  h1{font-size:min(8vw,15svh)}
-}
-@media(min-width:721px) and (max-height:760px){.track{bottom:110px}}

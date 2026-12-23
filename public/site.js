@@ -62,69 +62,40 @@ $('.reset').onclick = () => {
   location.reload()
 }
 
-// Prefer immediate playback. On restricted browsers retry only until the first play.
-const track = '_6--0qHvhXw'
-let player
-let started = false
-let wantsMusic = true
-const frame = $('#track')
-const label = $('.sound-label')
-const url = new URL('https://www.youtube.com/embed/'+track)
-url.search = new URLSearchParams({
-  enablejsapi:1, origin:location.origin, playsinline:1, loop:1, playlist:track, rel:0
-})
-frame.src = url.href
-function showPlayback(playing) {
-  sound.setAttribute('aria-pressed',String(playing))
-  label.textContent = playing?'Pausar som':'Ativar som'
+const music = $('#music')
+let volume = 22
+try {
+  const saved = localStorage.getItem('music-volume')
+  if (saved !== null && /^([0-9]{1,2}|100)$/.test(saved)) volume = Number(saved)
+} catch {}
+
+function updateVolume() {
+  music.volume = volume / 100
+  music.muted = volume === 0
+  sound.querySelector('output').value = volume + '%'
+  sound.querySelector('[data-step="-5"]').disabled = volume === 0
+  sound.querySelector('[data-step="5"]').disabled = volume === 100
 }
-function unavailable() {
-  showPlayback(false)
-  sound.disabled=true
-  label.textContent='Som indisponível'
-  frame.hidden=true
-  $('#track-link').hidden=false
-}
-function tryPlayback(event) {
-  if (!player || started || !wantsMusic || sound.contains(event.target)) return
-  if (event.type==='keydown' && (event.repeat || event.key!=='Enter' && event.key!==' ')) return
-  player.playVideo()
-}
-window.onYouTubeIframeAPIReady = () => {
-  new YT.Player(frame,{
-    events:{
-      onReady({target}) {
-        player=target
-        sound.disabled=false
-        player.setVolume(22)
-        document.addEventListener('click',tryPlayback)
-        document.addEventListener('keydown',tryPlayback)
-        player.playVideo()
-      },
-      onStateChange({data}) {
-        if (data===YT.PlayerState.PLAYING) {
-          started=true
-          document.removeEventListener('click',tryPlayback)
-          document.removeEventListener('keydown',tryPlayback)
-          showPlayback(true)
-        } else if (data===YT.PlayerState.PAUSED || data===YT.PlayerState.ENDED) {
-          showPlayback(false)
-        }
-      },
-      onAutoplayBlocked:()=>showPlayback(false),
-      onError:unavailable
-    }
+function startMusic() {
+  if (volume && music.paused) music.play().catch(() => {
+    // Browsers may require a user gesture before audible playback.
   })
 }
-sound.onclick = () => {
-  wantsMusic=sound.getAttribute('aria-pressed')!=='true'
-  if(wantsMusic) player.playVideo()
-  else player.pauseVideo()
+sound.addEventListener('click', event => {
+  const step = Number(event.target.dataset.step)
+  if (!step) return
+  volume = Math.min(100, Math.max(0, volume + step))
+  updateVolume()
+  try { localStorage.setItem('music-volume',String(volume)) } catch {}
+  startMusic()
+})
+updateVolume()
+const gestures = new AbortController()
+for (const type of ['click','keydown','pointerup']) {
+  document.addEventListener(type, startMusic, {signal:gestures.signal})
 }
-const api = document.createElement('script')
-api.src='https://www.youtube.com/iframe_api'
-api.onerror=unavailable
-document.head.append(api)
+music.addEventListener('playing',()=>gestures.abort(),{once:true})
+startMusic()
 
 const messages = {
   name:'Use um apelido com 2 a 50 caracteres, sem sinais de maior ou menor.',
