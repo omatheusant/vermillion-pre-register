@@ -20,8 +20,15 @@ Com Node 24.2 ou mais recente, rode npm ci, npm test e npm start. Abra http://12
 
 ## Publicar alterações
 
+A Vercel acompanha a branch main de [omatheusant/vermillion-pre-register](https://github.com/omatheusant/vermillion-pre-register). Cada push ou merge na main dispara um deploy de produção em [vermillion-pre-registro.vercel.app](https://vermillion-pre-registro.vercel.app). O domínio passa a servir a nova versão quando o build termina com sucesso.
+
+Após revisar e fazer commit das mudanças, execute:
+
 ~~~powershell
-vercel deploy --prod --scope omatheusants-projects
+npm test
+git push origin main
 ~~~
 
-O armazenamento de cadastros está ligado somente ao ambiente Production. Prévias precisam de um armazenamento de testes separado para aceitar cadastros.
+Acompanhe o build em [Deployments](https://vercel.com/omatheusants-projects/vermillion-pre-registro/deployments). Se o build falhar, consulte os logs antes de enviar a correção.
+
+Outras branches geram prévias. O armazenamento de cadastros está ligado somente ao ambiente Production. Prévias precisam de um armazenamento de testes separado para aceitar cadastros. Nunca versione arquivos .env, a pasta .vercel ou os dados locais.
