@@ -1,0 +1,10 @@
+.env*
+data/
+*.log
+check*.jpg
+preview.png
+hero.png
+local.js
+server.test.js
+lista.js
+README.md

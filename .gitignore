@@ -1,0 +1,9 @@
+data/
+.env
+node_modules/
+*.log
+preview.png
+hero.png
+check*.jpg
+.vercel
+.env*

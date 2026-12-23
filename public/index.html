@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e0608">
+  <title>Vermillion — Pré-registro | Vampiro: A Máscara</title>
+  <meta name="description" content="Londres, 2027. Conheça Vermillion, uma crônica de Vampiro: A Máscara jogada por texto no Discord, e faça seu pré-registro.">
+  <link rel="icon" href="art/vermillion-logo.png">
+  <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/hero.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 32 16"><path d="M1 8h28M21 1l8 7-8 7M15 8l3-3 3 3-3 3z"/></symbol>
+    <symbol id="feather" viewBox="0 0 32 32"><path d="M3 29 23 9M8 24C6 12 17 4 29 3l-2 9-6 2 4 1c-4 7-9 9-17 9Z"/></symbol>
+    <symbol id="drop" viewBox="0 0 32 32"><path d="M16 2C14 10 7 15 7 21a9 9 0 0 0 18 0c0-6-7-11-9-19Z"/><path d="M11 20q0 5 5 6"/></symbol>
+    <symbol id="book" viewBox="0 0 32 32"><path d="M16 9Q10 4 2 6v19q7-2 14 2 6-4 14-2V6q-8-2-14 3v18M6 11l6 1.5M6 15l6 1.5M20 12.5l6-1.5M20 16.5l6-1.5"/></symbol>
+    <symbol id="dice" viewBox="0 0 32 32"><path d="M16 1 30 9v14l-14 8-14-8V9ZM16 1v7L2 23h28L16 8 2 9l5 14 9 8 9-8 5-14-14-1L7 23h18L16 8Z"/></symbol>
+    <symbol id="lock" viewBox="0 0 32 32"><rect x="6" y="14" width="20" height="15" rx="2"/><path d="M10 14V9a6 6 0 0 1 12 0v5M16 20v4"/><circle cx="16" cy="20" r="1"/></symbol>
+    <symbol id="check" viewBox="0 0 32 32"><path d="m4 16 8 8L28 8"/></symbol>
+    <symbol id="discord-icon" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M26 6a26 26 0 0 0-6-2l-1 2a22 22 0 0 0-6 0l-1-2a24 24 0 0 0-6 2c-4 6-5 12-5 18a26 26 0 0 0 9 4l2-3-3-2 1-1q6 3 12 0l1 1-3 2 2 3a26 26 0 0 0 9-4c0-6-1-12-5-18ZM11 20a2.6 3.1 0 1 1 0-6.2 2.6 3.1 0 0 1 0 6.2Zm10 0a2.6 3.1 0 1 1 0-6.2 2.6 3.1 0 0 1 0 6.2Z"/></symbol>
+    <symbol id="wing" viewBox="0 0 150 24"><path d="M0 12h128c10 0 14-7 8-8s-4 6 0 7l14 1-14 1c-4 1-6 8 0 7s2-8-8-8M68 12q32 0 47-5t16 3M78 12q20 0 35 4t18-2M23 12l5-2 5 2-5 2z"/></symbol>
+  </svg>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="stage" data-scene="inicio">
+    <div class="scene" aria-hidden="true"></div>
+    <header>
+      <a href="#inicio" class="brand" aria-label="Vermillion, início">
+        <img src="art/vermillion-logo.png" width="58" height="58" alt="">
+        <span>Vampiro<small>A Máscara</small></span>
+      </a>
+      <div class="tools">
+        <audio src="ambiente.mp3" loop preload="none"></audio>
+        <button id="sound" type="button" aria-pressed="false" aria-label="Música de fundo">
+          <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="sound-label">Ativar som</span>
+        </button>
+        <a class="shortcut" href="#registro"><svg aria-hidden="true"><use href="#feather"/></svg><span>Pré-registro</span></a>
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <section id="inicio">
+        <div class="eyebrow">Londres <b>✦</b> 2027</div>
+        <h1 translate="no">Vermillion</h1>
+        <div class="ornament" aria-hidden="true"><svg><use href="#wing"/></svg><i></i><svg><use href="#wing"/></svg></div>
+        <p>Uma crônica de <em>Vampiro: A Máscara</em>, 5ª edição,<br> jogada por texto no Discord.</p>
+        <a class="cta" href="#cronica">Conhecer a crônica<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+      <section id="cronica" hidden>
+        <div class="eyebrow">A crônica</div>
+        <h2>Londres após a queda</h2>
+        <p>Em 2012, a Segunda Inquisição caçou os vampiros de Londres. Quinze anos depois, a Camarilla retomou a cidade. Na corte, os sobreviventes disputam os domínios de quem desapareceu.</p>
+        <p>Os Anarquistas guardam as fronteiras. O Sabá avança pelos arredores. Basta uma testemunha do seu próximo ataque para trazer os caçadores de volta.</p>
+        <a class="cta" href="#jogo">Como jogar<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+      <section id="jogo" hidden>
+        <div class="eyebrow">Como jogar</div>
+        <h2>Sua vez na noite</h2>
+        <p>Interprete um vampiro por texto, em tempo real no Discord.</p>
+        <ol class="rules">
+          <li><strong>Crie seu personagem.</strong> Escolha seu clã, sua ambição e o que teme perder.</li>
+          <li><strong>Entre em cena.</strong> Escreva falas e ações. A narração diz quando rolar os dados.</li>
+          <li><strong>Proteja a Máscara.</strong> Oculte dos mortais a sua natureza vampírica.</li>
+        </ol>
+        <a class="cta" href="#registro">Fazer pré-registro<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+      <section id="registro" hidden>
+        <div class="eyebrow">Lista de espera</div>
+        <h2>Pré-registro</h2>
+        <p>Receba avisos sobre a abertura da crônica. A inscrição não garante vaga.</p>
+        <form novalidate>
+          <label for="name">Como quer ser chamado?</label>
+          <input id="name" name="name" autocomplete="nickname" placeholder="Alex…" required minlength="2" maxlength="50" aria-describedby="name-error">
+          <small id="name-error" class="error" aria-live="polite"></small>
+          <label for="discord">Usuário do Discord</label>
+          <input id="discord" name="discord" autocomplete="username" placeholder="@alex.noite…" required maxlength="33" autocapitalize="none" spellcheck="false" aria-describedby="discord-error">
+          <small id="discord-error" class="error" aria-live="polite"></small>
+          <label class="accept"><input type="checkbox" required name="consent" aria-describedby="consent-error">Autorizo a equipe a guardar meus dados para a lista de espera e os avisos de Vermillion.</label>
+          <small id="consent-error" class="error" aria-live="polite"></small>
+          <button class="cta" type="submit"><span>Confirmar pré-registro</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="error" id="problem" role="alert"></div>
+        </form>
+      </section>
+      <section id="convite" hidden>
+        <div class="eyebrow">Pré-registro confirmado</div>
+        <h2>Seu convite</h2>
+        <p>Seu nome está na lista de espera. Entre no Discord de Vermillion para conhecer a comunidade e acompanhar os avisos da narração.</p>
+        <a class="cta" id="join" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#discord-icon"/></svg>Entrar no Discord</a>
+        <button class="reset" type="button">Fazer outro pré-registro</button>
+      </section>
+    </main>
+    <nav aria-label="Etapas da jornada">
+      <ol>
+        <li><a href="#inicio" aria-current="step"><span><svg aria-hidden="true"><use href="#drop"/></svg></span>O chamado</a></li>
+        <li><a href="#cronica"><span><svg aria-hidden="true"><use href="#book"/></svg></span>A crônica</a></li>
+        <li><a href="#jogo"><span><svg aria-hidden="true"><use href="#dice"/></svg></span>Como jogar</a></li>
+        <li><a href="#registro"><span><svg aria-hidden="true"><use href="#feather"/></svg></span>Pré-registro</a></li>
+        <li><a aria-disabled="true" aria-label="Discord, disponível após o pré-registro"><span><svg aria-hidden="true"><use href="#lock"/></svg></span>Discord</a></li>
+      </ol>
+    </nav>
+  </div>
+  <div role="status" class="toast"></div>
+  <noscript>Ative o JavaScript para percorrer as etapas e fazer seu pré-registro.</noscript>
+</body>
+</html>
