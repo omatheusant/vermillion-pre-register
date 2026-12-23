@@ -33,8 +33,7 @@
         <span>Vampiro<small>A Máscara</small></span>
       </a>
       <div class="tools">
-        <audio src="ambiente.mp3" loop preload="none"></audio>
-        <button id="sound" type="button" aria-pressed="false" aria-label="Música de fundo">
+        <button id="sound" disabled type="button" aria-pressed="false" aria-label="Música de fundo">
           <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <span class="sound-label">Ativar som</span>
         </button>
@@ -91,6 +90,11 @@
         <a class="cta" id="join" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#discord-icon"/></svg>Entrar no Discord</a>
         <button class="reset" type="button">Fazer outro pré-registro</button>
       </section>
+      <aside class="track" aria-label="Trilha sonora">
+        <iframe id="track" title="To Live Forever — Rik Schaffer" width="356" height="200"
+          allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a id="track-link" href="https://www.youtube.com/watch?v=_6--0qHvhXw" target="_blank" rel="noopener noreferrer" hidden>Ouvir To Live Forever no YouTube ↗</a>
+      </aside>
     </main>
     <nav aria-label="Etapas da jornada">
       <ol>
@@ -102,7 +106,6 @@
       </ol>
     </nav>
   </div>
-  <div role="status" class="toast"></div>
   <noscript>Ative o JavaScript para percorrer as etapas e fazer seu pré-registro.</noscript>
 </body>
 </html>

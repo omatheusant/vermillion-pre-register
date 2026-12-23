@@ -3,7 +3,6 @@ const steps = [...document.querySelectorAll('main section')]
 const links = [...document.querySelectorAll('nav a')]
 const form = $('form')
 const sound = $('#sound')
-const music = $('audio')
 const invite = $('#join')
 const last = links.at(-1)
 const shortcut = $('.shortcut')
@@ -63,21 +62,69 @@ $('.reset').onclick = () => {
   location.reload()
 }
 
-music.volume = .22
-function updateMusic() {
-  sound.setAttribute('aria-pressed',String(!music.paused))
-  $('.sound-label').textContent = music.paused?'Ativar som':'Pausar som'
+// Prefer immediate playback. On restricted browsers retry only until the first play.
+const track = '_6--0qHvhXw'
+let player
+let started = false
+let wantsMusic = true
+const frame = $('#track')
+const label = $('.sound-label')
+const url = new URL('https://www.youtube.com/embed/'+track)
+url.search = new URLSearchParams({
+  enablejsapi:1, origin:location.origin, playsinline:1, loop:1, playlist:track, rel:0
+})
+frame.src = url.href
+function showPlayback(playing) {
+  sound.setAttribute('aria-pressed',String(playing))
+  label.textContent = playing?'Pausar som':'Ativar som'
 }
-music.onplay = music.onpause = updateMusic
-sound.onclick = async () => {
-  if (!music.paused) return music.pause()
-  try { await music.play() }
-  catch {
-    updateMusic()
-    $('.toast').textContent='Não foi possível tocar a música. Tente novamente.'
-    setTimeout(()=>$('.toast').textContent='',5000)
-  }
+function unavailable() {
+  showPlayback(false)
+  sound.disabled=true
+  label.textContent='Som indisponível'
+  frame.hidden=true
+  $('#track-link').hidden=false
 }
+function tryPlayback(event) {
+  if (!player || started || !wantsMusic || sound.contains(event.target)) return
+  if (event.type==='keydown' && (event.repeat || event.key!=='Enter' && event.key!==' ')) return
+  player.playVideo()
+}
+window.onYouTubeIframeAPIReady = () => {
+  new YT.Player(frame,{
+    events:{
+      onReady({target}) {
+        player=target
+        sound.disabled=false
+        player.setVolume(22)
+        document.addEventListener('click',tryPlayback)
+        document.addEventListener('keydown',tryPlayback)
+        player.playVideo()
+      },
+      onStateChange({data}) {
+        if (data===YT.PlayerState.PLAYING) {
+          started=true
+          document.removeEventListener('click',tryPlayback)
+          document.removeEventListener('keydown',tryPlayback)
+          showPlayback(true)
+        } else if (data===YT.PlayerState.PAUSED || data===YT.PlayerState.ENDED) {
+          showPlayback(false)
+        }
+      },
+      onAutoplayBlocked:()=>showPlayback(false),
+      onError:unavailable
+    }
+  })
+}
+sound.onclick = () => {
+  wantsMusic=sound.getAttribute('aria-pressed')!=='true'
+  if(wantsMusic) player.playVideo()
+  else player.pauseVideo()
+}
+const api = document.createElement('script')
+api.src='https://www.youtube.com/iframe_api'
+api.onerror=unavailable
+document.head.append(api)
 
 const messages = {
   name:'Use um apelido com 2 a 50 caracteres, sem sinais de maior ou menor.',

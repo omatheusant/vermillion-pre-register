@@ -32,3 +32,7 @@ git push origin main
 Acompanhe o build em [Deployments](https://vercel.com/omatheusants-projects/vermillion-pre-registro/deployments). Se o build falhar, consulte os logs antes de enviar a correção.
 
 Outras branches geram prévias. O armazenamento de cadastros está ligado somente ao ambiente Production. Prévias precisam de um armazenamento de testes separado para aceitar cadastros. Nunca versione arquivos .env, a pasta .vercel ou os dados locais.
+
+## Música
+
+A trilha usa o player oficial do YouTube para To Live Forever, de Rik Schaffer. O navegador tenta iniciar o som com volume de 22% e repete a tentativa ao interagir com o site se necessário. A pausa manual é respeitada entre etapas. O conteúdo do formulário continua disponível se o YouTube estiver bloqueado.
