@@ -1,3 +1,6 @@
+import { cinema } from './cinema.js'
+import { soundtrack } from './sound.js'
+
 const $ = selector => document.querySelector(selector)
 const steps = [...document.querySelectorAll('main section')]
 const links = [...document.querySelectorAll('nav a')]
@@ -6,6 +9,7 @@ const sound = $('#sound')
 const invite = $('#join')
 const last = links.at(-1)
 const shortcut = $('.shortcut')
+const audio = soundtrack($('#music'))
 let registered = false
 
 function unlock(url) {
@@ -29,8 +33,10 @@ function render(focus) {
   if (id === 'registro' && registered) id='convite'
   if (!steps.some(section=>section.id===id)) id='inicio'
   if (location.hash && location.hash !== '#'+id) history.replaceState(null,'','#'+id)
-  $('.stage').dataset.scene = id
-  const nextArt = { inicio:'corte', cronica:'abraco', jogo:'dossie', registro:'convite' }[id]
+  const stage = $('.stage')
+  if(stage.dataset.scene!==id) stage.dataset.scene = id
+  audio.scene(id)
+  const nextArt = { inicio:'corte', cronica:'abraco', jogo:'dossie', registro:'carta' }[id]
   if(nextArt) {
     const preload=new Image()
     preload.fetchPriority='low'
@@ -51,7 +57,7 @@ function render(focus) {
   }
 }
 render(false)
-window.addEventListener('hashchange',()=>render(true))
+const film = cinema($('.stage'),audio,render)
 $('.skip').onclick = event => {
   event.preventDefault()
   $('main').focus()
@@ -69,9 +75,12 @@ try {
   if (saved !== null && /^([0-9]{1,2}|100)$/.test(saved)) volume = Number(saved)
 } catch {}
 
+let audible=volume||22
 function updateVolume() {
-  music.volume = volume / 100
+  if(volume)audible=volume
+  $('#mute').setAttribute('aria-label',volume?'Silenciar áudio':'Restaurar áudio')
   music.muted = volume === 0
+  audio.volume(volume)
   sound.querySelector('output').value = volume + '%'
   sound.querySelector('[data-step="-5"]').disabled = volume === 0
   sound.querySelector('[data-step="5"]').disabled = volume === 100
@@ -83,8 +92,9 @@ function startMusic() {
 }
 sound.addEventListener('click', event => {
   const step = Number(event.target.dataset.step)
-  if (!step) return
-  volume = Math.min(100, Math.max(0, volume + step))
+  if(event.target.closest('#mute'))volume=volume?0:audible
+  else if(step)volume = Math.min(100, Math.max(0, volume + step))
+  else return
   updateVolume()
   try { localStorage.setItem('music-volume',String(volume)) } catch {}
   startMusic()
@@ -138,9 +148,10 @@ form.onsubmit = async event => {
     }
     if(!response.ok || !data.invite) throw Error()
     unlock(data.invite)
+    if(!registered) throw Error()
     try { sessionStorage.setItem('invitation',data.invite) } catch {}
     form.reset()
-    location.hash='convite'
+    film.confirm()
   } catch {
     $('#problem').textContent='Não foi possível confirmar seu pré-registro. Verifique a conexão e tente novamente.'
   } finally {
@@ -148,4 +159,3 @@ form.onsubmit = async event => {
     button.querySelector('span').textContent='Confirmar pré-registro'
   }
 }
-

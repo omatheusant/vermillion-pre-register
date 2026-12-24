@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0e0608">
+  <meta name="theme-color" content="#050506">
   <title>Vermillion — Pré-registro | Vampiro: A Máscara</title>
   <meta name="description" content="Londres, 2027. Conheça Vermillion, uma crônica de Vampiro: A Máscara jogada por texto no Discord, e faça seu pré-registro.">
   <link rel="icon" href="art/vermillion-logo.png">
-  <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/baskervville-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/hero.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cinema.css">
   <script type="module" src="site.js"></script>
 </head>
 <body>
@@ -29,14 +30,14 @@
     <div class="scene" aria-hidden="true"></div>
     <header>
       <a href="#inicio" class="brand" aria-label="Vermillion, início">
-        <img src="art/vermillion-logo.png" width="58" height="58" alt="">
+        <img src="art/vermillion-emblema.png" width="2220" height="1248" alt="">
         <span>Vampiro<small>A Máscara</small></span>
       </a>
       <div class="tools">
-        <audio id="music" loop preload="auto" src="/to-live-forever.mp3"></audio>
+        <audio id="music" loop preload="auto" src="/audio/bloodlines-main-theme.mp3"></audio>
         <div id="sound" role="group" aria-label="Volume da música">
           <button type="button" aria-label="Diminuir volume" data-step="-5">−</button>
-          <output aria-label="Volume">22%</output>
+          <button type="button" id="mute" aria-label="Silenciar áudio"><output aria-label="Volume">22%</output></button>
           <button type="button" aria-label="Aumentar volume" data-step="5">+</button>
         </div>
         <a class="shortcut" href="#registro"><svg aria-hidden="true"><use href="#feather"/></svg><span>Pré-registro</span></a>
@@ -45,17 +46,19 @@
     <main id="conteudo" tabindex="-1">
       <section id="inicio">
         <div class="eyebrow">Londres <b>✦</b> 2027</div>
-        <h1 translate="no">Vermillion</h1>
+        <h1 translate="no"><img src="art/vermillion-oficial.png" alt="Vermillion" width="1915" height="821" fetchpriority="high"></h1>
         <div class="ornament" aria-hidden="true"><svg><use href="#wing"/></svg><i></i><svg><use href="#wing"/></svg></div>
         <p>Uma crônica de <em>Vampiro: A Máscara</em>, 5ª edição,<br> jogada por texto no Discord.</p>
-        <a class="cta" href="#cronica">Conhecer a crônica<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="cta" href="#cronica"><i aria-hidden="true"></i>Conhecer a crônica<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </section>
       <section id="cronica" hidden>
-        <div class="eyebrow">A crônica</div>
-        <h2>Londres após a queda</h2>
-        <p>Em 2012, a Segunda Inquisição caçou os vampiros de Londres. Quinze anos depois, a Camarilla retomou a cidade. Na corte, os sobreviventes disputam os domínios de quem desapareceu.</p>
-        <p>Os Anarquistas guardam as fronteiras. O Sabá avança pelos arredores. Basta uma testemunha do seu próximo ataque para trazer os caçadores de volta.</p>
-        <a class="cta" href="#jogo">Como jogar<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="eyebrow">A CRÔNICA</div>
+        <h2>LONDRES APÓS A QUEDA</h2>
+        <p>Em 2012, a Segunda Inquisição devastou a sociedade vampírica de Londres. Quinze anos depois, a Camarilla reivindica novamente a cidade. Sob uma aparente estabilidade, antigas rivalidades ressurgem, alianças são negociadas e os sobreviventes disputam os territórios daqueles que jamais retornaram.</p>
+        <p>Contudo, algo perturba a frágil ordem londrina. Humanos e vampiros começam a desaparecer em circunstâncias inexplicáveis. Rumores circulam pelo submundo, informações tornam-se moeda de troca e segredos ameaçam comprometer até mesmo as figuras mais respeitadas da sociedade noturna.</p>
+        <p>Em Vermillion, cada aliança possui um preço, cada segredo carrega consequências e cada escolha pode transformar o destino da crônica. Conquiste influência, estabeleça seus próprios vínculos e descubra até onde está disposto a ir para preservar sua existência.</p>
+        <p class="invitation">A noite londrina abre suas portas. Qual será o seu lugar entre aqueles que a governam e aqueles que ousam desafiá-la?</p>
+        <a class="cta" href="#jogo">COMO JOGAR<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </section>
       <section id="jogo" hidden>
         <div class="eyebrow">Como jogar</div>
@@ -102,7 +105,15 @@
         <li><a aria-disabled="true" aria-label="Discord, disponível após o pré-registro"><span><svg aria-hidden="true"><use href="#lock"/></svg></span>Discord</a></li>
       </ol>
     </nav>
+    <div id="judgment" hidden role="region" aria-labelledby="verdict">
+      <div class="seal" aria-hidden="true"><div class="engraving"></div><i></i></div>
+      <h2 id="verdict">SUA PETIÇÃO FOI RECEBIDA.</h2>
+      <p>O seu <em>destino</em> repousa nas mãos da Camarilla.</p>
+      <div class="divider" aria-hidden="true"><i></i></div>
+      <a href="#convite" aria-label="Meu convite"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
   </div>
+  <button type="button" id="skip-scene" hidden>Pular</button>
   <noscript>Ative o JavaScript para percorrer as etapas e fazer seu pré-registro.</noscript>
 </body>
 </html>

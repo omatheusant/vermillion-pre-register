@@ -35,4 +35,4 @@ Outras branches geram prévias. O armazenamento de cadastros está ligado soment
 
 ## Música
 
-To Live Forever toca em loop a partir do MP3 local. O volume começa em 22% e os botões de volume salvam a preferência no navegador. Quando o navegador bloqueia o áudio automático, a página tenta novamente na primeira interação.
+Bloodlines Main Theme toca em loop a partir do MP3 local. O volume começa em 22% e os botões de volume salvam a preferência no navegador. Quando o navegador bloqueia o áudio automático, a página tenta novamente na primeira interação.
