@@ -41,14 +41,41 @@ export function site(file) {
   db.exec(`CREATE TABLE IF NOT EXISTS registrations(
     discord TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, registered_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   ) STRICT`)
-  const insert = db.prepare('INSERT INTO registrations(discord,name) VALUES (?,?) ON CONFLICT(discord) DO NOTHING')
+  const columns = db.prepare('PRAGMA table_info(registrations)').all()
+  for(const column of ['pact_accepted INTEGER','pact_accepted_at TEXT','pact_version TEXT']){
+    if(!columns.some(c=>c.name===column.split(' ')[0])) db.exec('ALTER TABLE registrations ADD COLUMN '+column)
+  }
+  db.exec(`CREATE TABLE IF NOT EXISTS pacts(
+    id TEXT PRIMARY KEY, version TEXT NOT NULL, accepted_at TEXT NOT NULL, discord TEXT
+  ) STRICT`)
+  const sign = db.prepare('INSERT INTO pacts(id,version,accepted_at) VALUES (?,?,?)')
+  const read = db.prepare('SELECT version,accepted_at FROM pacts WHERE id=?')
+  const claim = db.prepare('UPDATE pacts SET discord=? WHERE id=? AND (discord IS NULL OR discord=?)')
+  const insert = db.prepare(`INSERT INTO registrations(discord,name,pact_accepted,pact_accepted_at,pact_version)
+    VALUES (?,?,1,?,?) ON CONFLICT(discord) DO NOTHING`)
+  const store = {
+    sign(id,pact){ sign.run(id,pact.version,pact.accepted_at) },
+    read(id){ return read.get(id) },
+    save(user,name,id,pact){
+      db.exec('BEGIN IMMEDIATE')
+      try {
+        const claimed = claim.run(user,id,user).changes===1
+        if(claimed) insert.run(user,name,pact.accepted_at,pact.version)
+        db.exec('COMMIT')
+        return claimed
+      } catch(error) {
+        db.exec('ROLLBACK')
+        throw error
+      }
+    }
+  }
   const server = createServer(async (req,res)=>{
     res.setHeader('content-security-policy',"default-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'")
     res.setHeader('x-content-type-options','nosniff')
     res.setHeader('referrer-policy','no-referrer')
     try {
       const path = req.url.split('?')[0]
-      if(path==='/api/pre-registro') await register(req,res,(user,name)=>insert.run(user,name))
+      if(path==='/api/pre-registro') await register(req,res,store)
       else await asset(req,res,path==='/'?'/index.html':path)
     } catch (error) {
       if(res.destroyed || error.code==='ERR_STREAM_PREMATURE_CLOSE') return

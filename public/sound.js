@@ -1,7 +1,7 @@
 import { settings as S } from './settings.js'
 
 const channels={
-  music:[], ambience:['vento'], rain:['garoa'], ui:['clique'],
+  music:[], ambience:['vento'], rain:['garoa'], ui:['clique','pact-accept','pact-confirm'],
   film:['airy','bruma','sino','impacto','eco'], environment:['trovao','revoada','pulso']
 }
 const channelOf=new Map(Object.entries(channels).flatMap(([bus,list])=>list.map(name=>[name,bus])))
@@ -57,7 +57,7 @@ export function soundtrack(music){
   function prime(){
     if(!level||!window.OfflineAudioContext||buffers.has('clique'))return
     const decoder=new OfflineAudioContext(2,1,48000)
-    for(const name of ['clique','airy']){
+    for(const name of ['clique','airy','pact-accept','pact-confirm']){
       const job=fetchClip(name).then(bytes=>decoder.decodeAudioData(bytes))
         .then(buffer=>name==='airy'?passageBuffer(buffer,decoder):buffer)
         .catch(()=>{downloads.delete(name);buffers.delete(name)})
@@ -163,7 +163,7 @@ export function soundtrack(music){
   const controls='a[href],button:not(:disabled)'
   document.addEventListener('click',e=>{
     const el=e.target.closest(controls+',input[type="checkbox"]')
-    if(!el||el.id==='mute'||el.matches('[data-step="-5"]')&&level<=.05)return
+    if(!el||el.closest('#pacto .oath,#sign-pact')||el.id==='mute'||el.matches('[data-step="-5"]')&&level<=.05)return
     play('clique')
   },true)
   return {

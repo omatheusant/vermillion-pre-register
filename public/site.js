@@ -1,3 +1,4 @@
+import { pact } from './pacto.js'
 import { cinema } from './cinema.js'
 import { soundtrack } from './sound.js'
 
@@ -10,6 +11,7 @@ const invite = $('#join')
 const last = links.at(-1)
 const shortcut = $('.shortcut')
 const audio = soundtrack($('#music'))
+const terms = pact(audio)
 let registered = false
 
 function unlock(url) {
@@ -31,16 +33,17 @@ function render(focus) {
   if (id === 'conteudo') return
   if (id === 'convite' && !registered) id='registro'
   if (id === 'registro' && registered) id='convite'
+  if (id === 'registro' && !terms.flow) id='pacto'
   if (!steps.some(section=>section.id===id)) id='inicio'
   if (location.hash && location.hash !== '#'+id) history.replaceState(null,'','#'+id)
   const stage = $('.stage')
   if(stage.dataset.scene!==id) stage.dataset.scene = id
   audio.scene(id)
-  const nextArt = { inicio:'corte', cronica:'abraco', jogo:'dossie', registro:'carta' }[id]
-  if(nextArt) {
+  const nextArt = { inicio:'corte', cronica:'abraco', pacto:'dossie', registro:'carta' }[id]
+  if(nextArt || id==='jogo') {
     const preload=new Image()
     preload.fetchPriority='low'
-    preload.src='art/'+nextArt+'.webp'
+    preload.src=id==='jogo'?'art/pacto.png':'art/'+nextArt+'.webp'
   }
   steps.forEach((section,index)=>{
     section.hidden = section.id !== id
@@ -56,6 +59,7 @@ function render(focus) {
     $('main').scrollTop=0
   }
 }
+if(!registered) await terms.restore()
 render(false)
 const film = cinema($('.stage'),audio,render)
 $('.skip').onclick = event => {
@@ -63,6 +67,7 @@ $('.skip').onclick = event => {
   $('main').focus()
 }
 $('.reset').onclick = () => {
+  terms.clear()
   try { sessionStorage.removeItem('invitation') } catch {}
   history.replaceState(null,'','#registro')
   location.reload()
@@ -138,9 +143,14 @@ form.onsubmit = async event => {
   try {
     const response=await fetch('/api/pre-registro',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name,discord,consent}),signal:AbortSignal.timeout(12000)
+      body:JSON.stringify({name,discord,consent,flow:terms.flow}),signal:AbortSignal.timeout(12000)
     })
     const data=await response.json()
+    if(response.status===403 && data.field==='pact'){
+      terms.clear()
+      location.hash='pacto'
+      return
+    }
     if(response.status===422 && Object.hasOwn(messages,data.field)){
       error(data.field,true)
       form.elements.namedItem(data.field).focus()
@@ -150,6 +160,7 @@ form.onsubmit = async event => {
     unlock(data.invite)
     if(!registered) throw Error()
     try { sessionStorage.setItem('invitation',data.invite) } catch {}
+    terms.clear()
     form.reset()
     film.confirm()
   } catch {

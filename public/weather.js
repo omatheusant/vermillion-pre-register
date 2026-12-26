@@ -317,6 +317,22 @@ export function atmosphere(stage, audio, reduce){
       haze(h*.56,h*.58,.16,x*17)
       haze(h*.72,h*.39,.34,x*21)
       haze(h*.8,h*.48,.49,x*29)
+    }else if(id==='pacto'&&!rest){
+      const ratio=Math.max(w/1807,h/870), left=w-ratio*1807
+      ctx.save()
+      ctx.beginPath()
+      ctx.rect(left+966*ratio,0,563*ratio,265*ratio)
+      ctx.clip()
+      rain(dt*.68,wind,0,.52)
+      ctx.restore()
+      ctx.save()
+      ctx.translate(left,0)
+      ctx.scale(ratio,ratio)
+      const flame=.14+.038*Math.sin(7*t)+.03*Math.sin(11.7*t)+.018*Math.sin(16*t)
+      glow(1658,110,164,'#ff9442',flame)
+      glow(1540,390,86,'#ffc398',flame*.46)
+      glow(1110,631,98,'#f6c199',flame*.35)
+      ctx.restore()
     }else if(id==='convite'){
       letter(ctx,w,h,t,dt,glow,rest)
     }else{

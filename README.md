@@ -33,6 +33,16 @@ Acompanhe o build em [Deployments](https://vercel.com/omatheusants-projects/verm
 
 Outras branches geram prévias. O armazenamento de cadastros está ligado somente ao ambiente Production. Prévias precisam de um armazenamento de testes separado para aceitar cadastros. Nunca versione arquivos .env, a pasta .vercel ou os dados locais.
 
+## O Pacto
+
+A etapa `#pacto` exige uma assinatura antes de `#registro`. Ao revisar as regras, aumente `pactVersion` em register.js e `data-version` em public/index.html no mesmo commit. Uma versão diferente invalida assinaturas pendentes. O teste de integração verifica a versão.
+
+O POST em /api/pre-registro aceita a ação sign com declaração explícita e versão. O servidor grava a data UTC e a versão e devolve um identificador aleatório para a aba. A ação check verifica esse identificador junto ao cookie de sessão HttpOnly. O envio do formulário repete a verificação e vincula o aceite ao primeiro usuário do Discord informado. A assinatura pendente vale por até 24 horas. O consentimento para armazenamento de dados continua independente.
+
+O SQLite adiciona as colunas de aceite sem preencher dados de inscrições anteriores. No Blob privado, pactos/ contém as assinaturas e firmados/ vincula cada assinatura ao caminho de um cadastro em lista/. A expiração impede o uso de um aceite antigo e não apaga os objetos armazenados. Novos cadastros guardam pact_accepted, pact_accepted_at e pact_version. As tentativas repetidas preservam o primeiro cadastro.
+
+A branch feature/o-pacto está excluída das prévias automáticas em vercel.json. Para testar localmente, execute npm start e abra http://127.0.0.1:4173/#pacto.
+
 ## Música
 
 Bloodlines Main Theme toca em loop a partir do MP3 local. O volume começa em 22% e os botões de volume salvam a preferência no navegador. Quando o navegador bloqueia o áudio automático, a página tenta novamente na primeira interação.
