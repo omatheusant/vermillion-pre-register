@@ -7,24 +7,9 @@
   background:linear-gradient(0deg,#050506 0,transparent 24%),
     linear-gradient(90deg,#050506b8,#050506b5 40%,#05050699 51%,transparent 65%)
 }
-[data-scene=pacto] main{
-  width:min(55vw,calc(6vw + 850px));scrollbar-width:thin;scrollbar-color:#8d7379 #100d10;
-  mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 14px),transparent);
-  overscroll-behavior:contain;padding-block:clamp(22px,3svh,42px) 36px
-}
-[data-scene=pacto] main::-webkit-scrollbar{width:5px}
-[data-scene=pacto] main::-webkit-scrollbar-thumb{background:var(--silver)}
-[data-scene=pacto] main>#pacto{width:auto;margin:0 2.6vw 0 6vw;text-shadow:0 2px 6px #000,0 0 16px #000}
-#pacto h2{font-size:clamp(28px,min(3vw,5.2svh),59px);margin:.28em 0 .35em}
-#pacto :is(p,ul,.oath){font:400 clamp(17px,1.22vw,22px)/1.53 var(--editorial);max-width:none}
 #pacto .official em{color:inherit}
-#pacto .official{color:var(--light);font-size:clamp(18px,1.38vw,24px)}
-#pacto .notice{margin:1.3em 0 2em;border-left:2px solid #902032;padding-left:1em;font-style:italic}
-#pacto h3,.notice strong{color:#ff4856}
-#pacto h3{font:650 clamp(17px,1.28vw,23px)/1.32 var(--editorial);letter-spacing:.035em;margin:1.65em 0 .44em}
 #pacto ul{padding-left:1.4em;margin-top:.4em}
 #pacto li::marker{color:var(--silver)}
-#pacto .terms-end{border-top:1px solid #b9bec755;padding-top:1.5em;margin:2em 0 1.4em;letter-spacing:.025em}
 #pacto [hidden]{display:none}
 .oath{position:relative;align-items:center;gap:18px;cursor:pointer}
 #accept-pact{position:absolute;width:40px;height:40px;margin:0;opacity:0;cursor:pointer}
@@ -53,27 +38,27 @@
 @keyframes seal-glint{from{background-position:120% 0,center,center}to{background-position:-20% 0,center,center}}
 .signing #sign-pact{animation:seal-pulse .8s}
 @keyframes seal-pulse{30%{filter:brightness(1.55) drop-shadow(0 0 38px #dd001f)}}
+.stage:has(+ #pact-verdict:not(:empty)) :is(header,main,nav){animation:dim-pact 3s both}
+@keyframes dim-pact{25%,100%{opacity:0}}
 #pact-verdict:not(:empty){
-  position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse at 35% 80%,#240309ee,#050506fa 65%);
-  font:var(--heading);color:var(--light);letter-spacing:.04em;text-align:center;padding:6vw;
-  animation:seal-dark 1.8s both
+  position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse at 35% 80%,#20060cc7,#050506e6 65%);
+  font:var(--heading);color:var(--light);letter-spacing:.14em;text-align:center;padding:6vw;
+  animation:seal-dark 3s both
 }
-@keyframes seal-dark{0%,9%,100%{opacity:0;color:transparent}32%{opacity:1;color:transparent}47%,75%{opacity:1;color:var(--light)}}
+#pact-verdict:not(:empty)::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,#792b3b40,transparent 52%);mix-blend-mode:screen
+}
+@keyframes seal-dark{0%,100%{opacity:0;color:transparent}25%,75%{opacity:1;color:var(--light);text-shadow:0 0 18px #c177874d}}
 nav ol{width:min(88vw,1320px)}
 nav a{text-align:center}
 @media(max-width:1100px){nav ol{width:97vw}nav a{letter-spacing:.035em}}
 @media(max-width:900px) and (min-width:721px){nav a{font-size:11px}}
 @media(max-width:960px){
-  [data-scene=pacto] main{width:67vw}
-  [data-scene=pacto] main>#pacto{margin-inline:5vw 3vw}
   .stage[data-scene=pacto] .scene::after{background:linear-gradient(90deg,#050506eb,#050506c4 63%,#05050644),linear-gradient(transparent 60%,#050506 98%)}
 }
 @media(max-width:720px),(orientation:portrait){
-  [data-scene=pacto] main{width:98vw}
   .stage[data-scene=pacto] .scene::after{background:linear-gradient(180deg,#0505068c,#050506d9 29%,#050506d9 80%,#050506 98%)}
-  #pacto{margin-inline:5vw}
-  #pacto h2{font-size:clamp(27px,7vw,42px)}
-  #pacto .cta{margin-inline:auto}
 }
 @media(max-width:720px){
   nav ol{width:100%}nav a{letter-spacing:0;line-height:1.22;min-height:2.5em;justify-content:start;text-wrap:balance}

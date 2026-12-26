@@ -51,9 +51,16 @@ test('pré-registro privado, persistente e sem duplicatas', async t=>{
   assert.equal((await send(signed,{cookie:other.headers.get('set-cookie').split(';')[0]})).status,403)
   const check=await send({action:'check',flow,version:pactVersion},headers)
   assert.deepEqual(await check.json(),{signed:true})
+  const invite={action:'invite',flow}
+  assert.equal((await send(invite,headers)).status,403)
   const first=await send(signed,headers)
   assert.equal(first.status,200)
-  assert.match((await first.json()).invite,/^https:\/\/discord/)
+  const target='https://discord.gg/Gfn65VGQm'
+  assert.equal((await first.json()).invite,target)
+  assert(!html.includes(target))
+  assert.equal((await send(invite)).status,403)
+  assert.equal((await send(invite,{cookie:other.headers.get('set-cookie').split(';')[0]})).status,403)
+  assert.equal((await (await send(invite,headers)).json()).invite,target)
   const again=await send({...signed,name:'Outra',discord:'lua.teste'},headers)
   assert.equal(again.status,200)
   assert.equal((await send({...signed,discord:'outra'},headers)).status,403)

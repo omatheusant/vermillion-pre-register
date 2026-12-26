@@ -26,7 +26,24 @@ function unlock(url) {
   shortcut.querySelector('span').textContent = 'Meu convite'
   shortcut.querySelector('use').setAttribute('href','#discord-icon')
 }
-try { unlock(sessionStorage.getItem('invitation')) } catch {}
+async function restoreInvitation() {
+  // Uma URL salva por versões anteriores não comprova a inscrição.
+  let flow
+  try {
+    sessionStorage.removeItem('invitation')
+    flow = sessionStorage.getItem('invitationFlow')
+  } catch { return }
+  if (!flow) return
+  try {
+    const response = await fetch('/api/pre-registro',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'invite',flow}),signal:AbortSignal.timeout(8000)
+    })
+    if (response.ok) unlock((await response.json()).invite)
+    else if (response.status===403) sessionStorage.removeItem('invitationFlow')
+  } catch { /* Uma falha temporária permite nova tentativa ao recarregar. */ }
+}
+await restoreInvitation()
 
 function render(focus) {
   let id = location.hash.slice(1) || 'inicio'
@@ -57,6 +74,7 @@ function render(focus) {
     title.tabIndex=-1
     title.focus({preventScroll:true})
     $('main').scrollTop=0
+    if(id==='pacto') $('.reading').scrollTop=0
   }
 }
 if(!registered) await terms.restore()
@@ -68,7 +86,7 @@ $('.skip').onclick = event => {
 }
 $('.reset').onclick = () => {
   terms.clear()
-  try { sessionStorage.removeItem('invitation') } catch {}
+  try { sessionStorage.removeItem('invitationFlow') } catch {}
   history.replaceState(null,'','#registro')
   location.reload()
 }
@@ -159,7 +177,7 @@ form.onsubmit = async event => {
     if(!response.ok || !data.invite) throw Error()
     unlock(data.invite)
     if(!registered) throw Error()
-    try { sessionStorage.setItem('invitation',data.invite) } catch {}
+    try { sessionStorage.setItem('invitationFlow',terms.flow) } catch {}
     terms.clear()
     form.reset()
     film.confirm()

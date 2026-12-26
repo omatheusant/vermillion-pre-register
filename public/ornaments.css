@@ -1,0 +1,180 @@
+/* Moldura compartilhada da narrativa, do pacto e do formulário. */
+:root{
+  --copy:clamp(15px,min(1.04vw,2.05svh),22px);
+  --edge:clamp(20px,2.55vw,68px);
+  --inset:clamp(12px,2.6svh,36px);
+  --divider:linear-gradient(90deg,transparent,#b7adb09c 30%,#ded5d1 48%,transparent 48% 52%,#ded5d1 52%,#b7adb09c 70%,transparent);
+}
+h2,#verdict{letter-spacing:.14em;font-weight:400}
+.eyebrow{letter-spacing:.2em}
+main p{letter-spacing:.02em}
+main .cta{font-weight:600;letter-spacing:.14em}
+main .cta::after{background:linear-gradient(#ffffff0e,transparent 45%,#17000065),var(--brushed),radial-gradient(ellipse,#721225,#320912 86%)}
+.folio{
+  position:relative;isolation:isolate;margin-top:clamp(18px,2.8svh,34px);
+  padding:var(--inset) var(--edge);
+  background:linear-gradient(135deg,#130308d9,#2a080fc9 56%,#120609d9);
+  border-radius:15px;box-shadow:inset 0 0 35px #0702048c,0 5px 20px #0005
+}
+.filigree{position:absolute;inset:0;pointer-events:none;--corner:36px;
+  background:linear-gradient(100deg,#87777a,#ece4dc 48%,transparent 48.8% 51.2%,#ece4dc 52%,#89787b) center top/calc(100% - 68px) 1px,
+    linear-gradient(90deg,#89787b,#f4dfde,#89787b) center bottom/calc(100% - 68px) 1px,
+    linear-gradient(#938488,#65555a,#b7adb0) left center/1px calc(100% - 68px),
+    linear-gradient(#938488,#65555a,#b7adb0) right center/1px calc(100% - 68px);
+  background-repeat:no-repeat
+}
+.filigree svg{position:absolute;width:var(--corner);height:var(--corner);overflow:visible}
+.filigree svg:first-child{top:0;left:0}
+.filigree svg:nth-child(2){top:0;right:0;transform:scaleX(-1)}
+.filigree svg:nth-child(3){bottom:0;left:0;transform:scaleY(-1)}
+.filigree svg:nth-child(4){bottom:0;right:0;transform:scale(-1)}
+.filigree i,.filigree i:before,.filigree i:after{
+  position:absolute;left:50%;top:0;width:16px;height:16px;border:1px solid #e2d6d3;
+  background:conic-gradient(from -45deg,#35050b,#a11829,#46020e,#ae2534,#35050b);
+  transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 3px #100407,0 0 15px #73001f85
+}
+.filigree i:before,.filigree i:after{content:"";width:3px;height:3px;top:20px;left:-6px;background:#210a0f;transform:none;box-shadow:none}
+.filigree i:after{top:-6px;left:20px}
+.rule-line,.reading h3:before,#cronica .invitation:before,.rules li+li div:before{
+  display:block;content:"";height:12px;background:var(--divider) center/100% 1px no-repeat;
+  position:relative;margin:var(--space,1em) 0
+}
+.rule-line:after,.reading h3:after,#cronica .invitation:after,.rules li+li div:after{
+  content:"";position:absolute;left:50%;width:7px;height:7px;box-sizing:border-box;
+  transform:translate(-50%,-50%) rotate(45deg);border:1px solid #e5dede;background:#1c0a10
+}
+.rule-line:after,.reading h3:after,#cronica .invitation:after{top:6px}
+#cronica,#jogo,#registro,#pacto{--indent:1.2vw}
+:is(#cronica,#pacto,#registro)>.eyebrow,:is(#cronica,#pacto,#registro)>h2,#pacto .lead,#registro>p,#cronica .cta{margin-left:var(--indent)}
+:is(#pacto,#cronica,#jogo,#registro) h2{
+  font-size:clamp(24px,min(1.94vw,4.2svh),52px);margin-block:.28em .31em;letter-spacing:.16em;line-height:1.22
+}
+#cronica{width:min(47vw,1160px);margin-left:3.5vw}
+#cronica p,#pacto p,#pacto ul,#registro>p{font:450 var(--copy)/1.41 var(--ui);max-width:none}
+#cronica p+p{margin-top:.82em}
+#cronica strong,#cronica .invitation{color:var(--carmine);font-weight:600}
+#cronica .invitation{
+  position:relative;text-align:center;text-wrap:balance;--space:.66em;
+  font-size:calc(var(--copy)*1.07);margin-top:var(--space)
+}
+#cronica .invitation:before{margin-top:0}
+#cronica .cta,#jogo .cta{margin-top:clamp(16px,2.5svh,34px);min-height:clamp(46px,6.3svh,68px)}
+#jogo{width:min(48vw,1100px);margin-left:7.7vw}
+#jogo h2,#registro h2{font-size:clamp(28px,min(2.45vw,4.9svh),60px)}
+#jogo p,.rules{font:450 clamp(16px,min(1.18vw,2.4svh),26px)/1.44 var(--ui);letter-spacing:.025em}
+.rules{--size:clamp(70px,min(6.8vw,13svh),150px);--gap:clamp(16px,2.2vw,50px);padding:0 0 0 1vw;margin:1.3svh 0 0;max-width:none;list-style:none}
+.rules li{display:flex;align-items:center;padding:0;gap:var(--gap);margin:0;position:relative;
+  min-height:calc(var(--size)*1.19);animation:appear .65s .12s backwards}
+.rules li:nth-child(2){animation-delay:.27s}
+.rules li:last-child{animation-delay:.42s}
+.rules li:not(:last-child):before{content:"";position:absolute;left:calc(var(--size)/2);width:1px;top:50%;height:100%;background:linear-gradient(#675f62,#eee6df,#837475)}
+.rules li div{flex:1;padding-block:.86em}
+.rules li+li div:before,.rules li+li div:after{position:absolute;top:0;margin:0}
+.rules li+li div:before{left:calc(var(--size) + var(--gap));right:0;transform:translateY(-50%)}
+.rules li+li div:after{left:calc((100% + var(--size) + var(--gap))/2)}
+.rules strong{display:block;font-size:1.14em;letter-spacing:.1em;color:var(--carmine);text-transform:uppercase;font-weight:600;margin-bottom:.2em}
+.medal{width:var(--size);height:var(--size);flex:none;position:relative;border-radius:50%;
+  background:linear-gradient(118deg,transparent 43%,#fff3 50%,transparent 57%) 120% 0 / 340% 100% no-repeat,
+    radial-gradient(circle,#100c0f 27%,#42060f 46%,#0b090b 58% 62%,transparent 63%);
+  animation:polish 10s infinite;filter:drop-shadow(0 2px 3px #000)}
+.rules li:nth-child(2) .medal{animation-delay:.6s}
+.rules li:last-child .medal{animation-delay:1.2s}
+.medal use:last-child{filter:drop-shadow(0 2px 1px #000)}
+@keyframes polish{
+  0%,8%{background-position:120% 0,center}
+  16%{filter:drop-shadow(0 0 5px #792b3b) brightness(1.15)}
+  24%,100%{background-position:-20% 0,center}
+}
+/* A declaração fica fora da área rolável. */
+[data-scene=pacto] main{padding-block:1.4svh 2svh}
+[data-scene=pacto] main>#pacto{
+  width:min(48vw,1170px);margin:0 0 0 3.8vw;height:100%;min-height:325px;display:flex;flex-direction:column
+}
+#pacto .folio{display:flex;flex-direction:column;min-height:0;flex:1;padding:var(--inset) 1.4vw calc(.8 * var(--inset)) var(--edge)}
+.reading{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#813544 #230912;padding-right:var(--edge)}
+.reading:focus-visible{outline:1px solid var(--frame);outline-offset:4px}
+#pacto .official{color:var(--frame);font-size:.9em}
+#pacto .notice{margin-top:.4em}
+#pacto .notice strong{font-weight:550}
+#pacto h3{position:relative;font:650 calc(var(--copy)*1.12)/1.25 var(--ui);letter-spacing:.065em;color:var(--carmine);--space:.7em;margin:var(--space) 0 .22em}
+#pacto .terms-end{border-top:1px solid #b7adb080;padding-block:1em;margin-top:1em}
+#signature{border-top:1px solid #aa838577;margin:1svh 1vw 0 0;padding-top:1.5svh;display:grid;grid-template-columns:1fr auto;gap:0 1.5vw;align-items:center}
+#signature .oath{margin:0;gap:14px;font:450 clamp(13px,.9vw,19px)/1.4 var(--ui);padding-right:1vw;border-right:1px solid #a4757a99}
+.oath strong{font-weight:inherit}
+.oath span,#accept-pact{width:29px;height:29px}
+#pact-error{grid-column:1/-1}
+#sign-pact,#signed-link{margin:0;min-height:42px;gap:9px;padding:10px 1.65vw;font-size:clamp(12px,.91vw,17px)}
+#sign-pact:disabled{opacity:.78;filter:saturate(.52)}
+#sign-pact:disabled svg{display:none}
+#signed-link{margin-top:12px}
+/* Pré-registro */
+#registro{width:min(40vw,860px);margin-left:8vw}
+#registro form{display:block;padding-inline:clamp(22px,3.1vw,68px)}
+#registro label:not(.accept){font-size:var(--copy);font-weight:600;color:var(--carmine);margin:1.55svh 0 .85svh}
+#registro label:first-of-type{margin-top:0}
+.entry{position:relative}
+.entry svg{position:absolute;left:0;top:22%;height:56%;width:clamp(46px,3.8vw,80px);border-right:1px solid var(--frame);color:var(--light);pointer-events:none}
+.entry input{padding:clamp(9px,1.24svh,19px) 12px clamp(9px,1.24svh,19px) clamp(60px,5vw,100px);font-size:max(16px,var(--copy));background:#060508cc;border-color:var(--frame);border-radius:3px}
+.entry input:focus{border-color:var(--carmine);box-shadow:0 0 12px #792b3b77;outline-offset:2px}
+.entry input[aria-invalid=true]{border-color:#ff9baa}
+#registro .accept{align-items:center;margin:2svh 0 0;gap:1.2vw;font-size:clamp(13px,.92vw,19px)}
+.accept input{width:25px;height:25px;border:2px solid transparent;background:linear-gradient(#080508,#120b0d) padding-box,var(--metal) border-box}
+.accept input:checked{animation:seal-flash .48s;background:linear-gradient(var(--garnet),var(--port)) padding-box,var(--metal) border-box}
+#registro .rule-line{--space:1.6svh}
+#registro .cta{margin:0 auto;width:96%;font-size:clamp(13px,.98vw,19px);padding:10px 12px;gap:1.4vw;min-height:clamp(46px,6.3svh,68px)}
+@media(min-aspect-ratio: 19/10) and (min-width:1151px){
+  :root{--inset:2svh}
+  [data-scene=cronica] main,[data-scene=jogo] main{padding-block:6px}
+  #cronica p{line-height:1.34}
+  #cronica p+p{margin-top:.64em}
+  #jogo .rules{--size:12.5svh}
+}
+@media(min-width:901px) and (max-height:820px){
+  :root{--inset:16px;--edge:2.15vw}
+  [data-scene=cronica] main{padding-block:6px}
+  #cronica{width:50vw}
+  #cronica p{line-height:1.34}
+  #cronica p+p{margin-top:.58em}
+  #cronica .invitation{--space:.5em}
+  #registro{width:43vw;margin-left:6vw}
+  [data-scene=pacto] main>#pacto{width:50vw}
+}
+@media(max-width:1150px){
+  #registro{width:50vw;margin-left:4vw}
+  #jogo{width:52vw;margin-left:5vw}
+  [data-scene=pacto] main>#pacto{width:58vw}
+  #cronica{width:53vw}
+}
+@media(max-width:900px){
+  #registro{width:57vw}
+  #jogo{width:60vw}
+  #cronica{width:60vw}
+  [data-scene=pacto] main>#pacto{width:67vw}
+  #signature{display:flex;flex-direction:column;gap:10px}
+  #signature .oath{border:0}
+}
+@media(max-width:720px),(max-width:900px) and (orientation:portrait){
+  :root{--edge:clamp(18px,5vw,36px);--inset:20px}
+  #registro,#jogo,#cronica,[data-scene=pacto] main>#pacto{width:min(92vw,660px);margin-inline:auto}
+  :is(#pacto,#cronica,#jogo,#registro) h2{font-size:clamp(22px,5.35vw,34px);letter-spacing:.1em}
+  #jogo .rules{--size:clamp(52px,15vw,80px);--gap:12px;font-size:15px}
+  .rules strong{font-size:1.02em;letter-spacing:.045em}
+  #jogo .cta,#cronica .cta{margin-inline:auto}
+  #pacto .folio{padding:16px 11px 14px var(--edge)}
+  #pacto .lead{font-size:14px}
+  [data-scene=pacto] main>#pacto{min-height:405px}
+  #pacto .official{font-size:13px}
+  #pacto .reading{padding-right:12px}
+  #sign-pact{padding-inline:20px}
+  #registro form{padding-inline:var(--edge)}
+  #registro .accept{gap:11px}
+  #registro .cta{width:100%;font-size:12px;letter-spacing:.07em}
+  .filigree i{width:13px;height:13px}
+  .filigree i:before,.filigree i:after{display:none}
+}
+@media(max-height:540px){
+  [data-scene=pacto] main>#pacto{height:auto;min-height:0;width:90vw;margin-inline:auto}
+  #pacto .folio{flex:none}
+  #pacto .reading{height:52svh;flex:none}
+}
+@media(forced-colors:active){.folio{border:1px solid}.accept input{appearance:auto}}

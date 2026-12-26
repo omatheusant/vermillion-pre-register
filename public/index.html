@@ -7,15 +7,59 @@
   <title>Vermillion — Pré-registro | Vampiro: A Máscara</title>
   <meta name="description" content="Londres, 2027. Conheça Vermillion, uma crônica de Vampiro: A Máscara jogada por texto no Discord, e faça seu pré-registro.">
   <link rel="icon" href="art/vermillion-logo.png">
-  <link rel="preload" href="fonts/baskervville-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/hero.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cinema.css">
   <link rel="stylesheet" href="pacto.css">
+  <link rel="stylesheet" href="ornaments.css">
   <script type="module" src="site.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="finial" viewBox="0 0 42 42">
+      <path stroke="#c8bcc0" stroke-width="1" d="M0 42V14Q12 13 14 0H42M4 34V17Q15 15 17 4H34"/>
+      <path stroke="#a83b4a" stroke-width="1.2" d="M7 33Q14 22 9 21Q6 20 9 25M33 7Q22 14 21 9Q20 6 25 9M12 18Q22 20 18 12Q13 21 24 16M14 22l-1 4 4-4M22 14l4-1-4 4"/>
+    </symbol>
+    <symbol id="profile" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6"/><path d="M4 28q0-11 12-11t12 11Z"/></symbol>
+    <defs>
+      <linearGradient id="steel" x2=".38" y2="1"><stop stop-color="#8b8086"/><stop offset=".22" stop-color="#fff"/><stop offset=".43" stop-color="#756f72"/><stop offset=".54" stop-color="#ebe6df"/><stop offset=".74" stop-color="#898286"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <radialGradient id="garnet" cx=".35" cy=".26"><stop stop-color="#f6c7ce"/><stop offset=".32" stop-color="#b91d33"/><stop offset="1" stop-color="#47000b"/></radialGradient>
+    </defs>
+    <symbol id="sockets" viewBox="0 0 120 120">
+      <g stroke="url(#steel)">
+        <circle cx="60" cy="60" r="52" stroke-width="3"/>
+        <circle cx="60" cy="60" r="48" stroke-width="1"/>
+        <circle cx="60" cy="60" r="50" stroke-dasharray="1 4.24"/>
+        <path d="M43 14Q53 11 60 4Q67 11 77 14M43 106Q53 109 60 116Q67 109 77 106M15 41Q13 53 4 60Q13 67 15 79M105 41Q107 53 116 60Q107 67 105 79"/>
+        <path fill="url(#garnet)" d="M60 1 67 9 60 17 53 9ZM60 105l5 6-5 6-5-6ZM2 60l6-5 6 5-6 5ZM106 60l6-5 6 5-6 5Z"/>
+        <path stroke-width="1" d="M22 36q-2 13 6 9t-4-4M98 36q2 13-6 9t4-4M22 84q-2-13 6-9t-4 4M98 84q2-13-6-9t4 4"/>
+      </g>
+    </symbol>
+    <symbol id="sheet" viewBox="0 0 120 120">
+      <g stroke="url(#steel)" fill="#151318" stroke-width="2">
+        <path d="M33 31H77V89H33Z"/><path d="M37 35H73V85H37Z" stroke-width=".9"/>
+        <path fill="url(#steel)" d="M45 59q0-6 7-7a6 6 0 1 1 6 0q7 1 7 7Z"/>
+        <path d="M42 66h23m-23 6h18m-18 6h12M59 92 91 50"/>
+        <path fill="url(#steel)" d="M64 84Q65 56 99 44L92 61 85 64 89 65 78 74 74 74 74 77Z"/>
+        <path stroke="#30282c" d="M65 84 94 51"/>
+      </g>
+    </symbol>
+    <symbol id="ten" viewBox="0 0 120 120">
+      <g fill="#171418" stroke="url(#steel)" stroke-width="2.25">
+        <path d="M60 21 92 40 95 68 60 99 25 68 28 40Z"/>
+        <path d="M60 21 38 48 48 74 60 99 72 74 82 48ZM38 48 28 40M38 48 25 68 48 74H72L95 68 82 48 92 40M38 48H82"/>
+        <path fill="none" stroke="#eee5df" d="M49 57l5-4v15m-4 0h8M66 53c-7 0-7 15 0 15s7-15 0-15Z"/>
+      </g>
+    </symbol>
+    <symbol id="masque" viewBox="0 0 120 120">
+      <g stroke="url(#steel)">
+        <path d="M60 48Q56 26 46 34T55 39M60 48Q64 26 74 34T65 39M60 40 56 30 60 23 64 30Z"/>
+        <path fill="url(#steel)" fill-rule="evenodd" d="M16 37Q27 47 39 45Q51 44 60 53Q69 44 81 45Q93 47 104 37Q99 77 83 78Q72 81 66 77L60 85 54 77Q43 82 32 76Q20 71 16 37ZM28 55Q47 55 52 68Q32 72 28 55ZM92 55Q73 55 68 68Q88 72 92 55Z"/>
+        <path stroke="#30262c" d="M23 47Q48 48 60 62Q72 48 97 47M29 69Q37 77 52 73M91 69Q83 77 68 73"/>
+        <path fill="url(#garnet)" d="M60 49 65 55 60 61 55 55Z"/>
+      </g>
+    </symbol>
     <symbol id="arrow" viewBox="0 0 32 16"><path d="M1 8h28M21 1l8 7-8 7M15 8l3-3 3 3-3 3z"/></symbol>
     <symbol id="feather" viewBox="0 0 32 32"><path d="M3 29 23 9M8 24C6 12 17 4 29 3l-2 9-6 2 4 1c-4 7-9 9-17 9Z"/></symbol>
     <symbol id="drop" viewBox="0 0 32 32"><path d="M16 2C14 10 7 15 7 21a9 9 0 0 0 18 0c0-6-7-11-9-19Z"/><path d="M11 20q0 5 5 6"/></symbol>
@@ -56,10 +100,12 @@
       <section id="cronica" hidden>
         <div class="eyebrow">A CRÔNICA</div>
         <h2>LONDRES APÓS A QUEDA</h2>
-        <p>Em 2012, a Segunda Inquisição devastou a sociedade vampírica de Londres. Quinze anos depois, a Camarilla reivindica novamente a cidade. Sob uma aparente estabilidade, antigas rivalidades ressurgem, alianças são negociadas e os sobreviventes disputam os territórios daqueles que jamais retornaram.</p>
+        <div class="folio"><div class="filigree" aria-hidden="true"><svg><use href="#finial"/></svg><svg><use href="#finial"/></svg><svg><use href="#finial"/></svg><svg><use href="#finial"/></svg><i></i></div>
+        <p>Em 2012, a <strong>Segunda Inquisição</strong> devastou a sociedade vampírica de Londres. Quinze anos depois, a <strong>Camarilla</strong> reivindica novamente a cidade. Sob uma aparente estabilidade, antigas rivalidades ressurgem, alianças são negociadas e os sobreviventes disputam os territórios daqueles que jamais retornaram.</p>
         <p>Contudo, algo perturba a frágil ordem londrina. Humanos e vampiros começam a desaparecer em circunstâncias inexplicáveis. Rumores circulam pelo submundo, informações tornam-se moeda de troca e segredos ameaçam comprometer até mesmo as figuras mais respeitadas da sociedade noturna.</p>
-        <p>Em Vermillion, cada aliança possui um preço, cada segredo carrega consequências e cada escolha pode transformar o destino da crônica. Conquiste influência, estabeleça seus próprios vínculos e descubra até onde está disposto a ir para preservar sua existência.</p>
+        <p>Em Vermillion, cada aliança possui um preço, cada segredo carrega <strong>consequências</strong> e cada escolha pode transformar o destino da crônica. Conquiste influência, estabeleça seus próprios vínculos e descubra até onde está disposto a ir para preservar sua existência.</p>
         <p class="invitation">A noite londrina abre suas portas. Qual será o seu lugar entre aqueles que a governam e aqueles que ousam desafiá-la?</p>
+        </div>
         <a class="cta" href="#jogo">COMO JOGAR<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </section>
       <section id="jogo" hidden>
@@ -67,17 +113,20 @@
         <h2>Sua vez na noite</h2>
         <p>Interprete um vampiro por texto, em tempo real no Discord.</p>
         <ol class="rules">
-          <li><strong>Crie seu personagem.</strong> Escolha seu clã, sua ambição e o que teme perder.</li>
-          <li><strong>Entre em cena.</strong> Escreva falas e ações. A narração diz quando rolar os dados.</li>
-          <li><strong>Proteja a Máscara.</strong> Oculte dos mortais a sua natureza vampírica.</li>
+          <li><svg class="medal" aria-hidden="true" viewBox="0 0 120 120"><use href="#sockets"/><use href="#sheet"/></svg><div><strong>I. Crie seu personagem.</strong>Escolha seu clã, sua ambição e o que teme perder.</div></li>
+          <li><svg class="medal" aria-hidden="true" viewBox="0 0 120 120"><use href="#sockets"/><use href="#ten"/></svg><div><strong>II. Entre em cena.</strong>Escreva falas e ações. A narração diz quando rolar os dados.</div></li>
+          <li><svg class="medal" aria-hidden="true" viewBox="0 0 120 120"><use href="#sockets"/><use href="#masque"/></svg><div><strong>III. Proteja a Máscara.</strong>Oculte dos mortais a sua natureza vampírica.</div></li>
         </ol>
         <a class="cta" href="#pacto">Conhecer o pacto<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </section>
       <section id="pacto" data-version="1" hidden aria-labelledby="pact-title">
         <div class="eyebrow">O PACTO</div>
         <h2 id="pact-title">AS CONDIÇÕES DO PACTO</h2>
+        <p class="lead">Conheça as regras e condições obrigatórias para participar da crônica VERMILLION.</p>
+        <div class="folio"><div class="filigree" aria-hidden="true"><svg><use href="#finial"/></svg><svg><use href="#finial"/></svg><svg><use href="#finial"/></svg><svg><use href="#finial"/></svg><i></i></div>
+        <div class="reading" tabindex="0" role="region" aria-label="Regras de participação">
         <p class="official"><em>Comunicados oficiais da administração de VERMILLION.</em></p>
-        <p class="notice">Conheça as regras e condições obrigatórias para participar da crônica VERMILLION. Ao firmar este pacto, você declara estar ciente e de acordo com todos os termos apresentados, que afirma ter <strong>lido, compreendido e aceitado integralmente</strong>, não podendo alegar posteriormente desconhecimento ou discordância prévia como justificativa para seu descumprimento.</p>
+        <p class="notice">Ao firmar este pacto, você declara estar ciente e de acordo com todos os termos apresentados, que afirma ter <strong>lido, compreendido e aceitado integralmente</strong>, não podendo alegar posteriormente desconhecimento ou discordância prévia como justificativa para seu descumprimento.</p>
         <h3>I. CLASSIFICAÇÃO ETÁRIA</h3>
         <p>VERMILLION é uma comunidade exclusiva para maiores de 18 anos. A participação de menores de idade não é permitida.</p>
         <h3>II. FORMATO DO RPG</h3>
@@ -124,6 +173,7 @@
         <p>A inscrição na lista de espera não garante uma vaga definitiva em VERMILLION.</p>
         <p>A participação está sujeita aos critérios de admissão estabelecidos pela administração e à aprovação da ficha de personagem.</p>
         <p class="terms-end"><strong>A PARTICIPAÇÃO EM VERMILLION IMPLICA A CIÊNCIA E A ACEITAÇÃO DAS REGRAS ACIMA.</strong></p>
+        </div>
         <div id="signature">
           <label class="oath">
             <input id="accept-pact" type="checkbox" autocomplete="off" required>
@@ -145,20 +195,22 @@
           <div id="pact-error" class="error" role="alert"></div>
         </div>
         <a class="cta" id="signed-link" href="#registro" hidden>Pré-registro<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </section>
       <section id="registro" hidden>
         <div class="eyebrow">Lista de espera</div>
         <h2>Pré-registro</h2>
         <p>Receba avisos sobre a abertura da crônica. A inscrição não garante vaga.</p>
-        <form novalidate>
+        <form class="folio" novalidate><div class="filigree" aria-hidden="true"><svg><use href="#finial"/></svg><svg><use href="#finial"/></svg><svg><use href="#finial"/></svg><svg><use href="#finial"/></svg><i></i></div>
           <label for="name">Como quer ser chamado?</label>
-          <input id="name" name="name" autocomplete="nickname" placeholder="Alex…" required minlength="2" maxlength="50" aria-describedby="name-error">
+          <div class="entry"><svg aria-hidden="true"><use href="#profile"/></svg><input id="name" name="name" autocomplete="nickname" placeholder="Alex…" required minlength="2" maxlength="50" aria-describedby="name-error"></div>
           <small id="name-error" class="error" aria-live="polite"></small>
           <label for="discord">Usuário do Discord</label>
-          <input id="discord" name="discord" autocomplete="username" placeholder="@alex.noite…" required maxlength="33" autocapitalize="none" spellcheck="false" aria-describedby="discord-error">
+          <div class="entry"><svg aria-hidden="true"><use href="#discord-icon"/></svg><input id="discord" name="discord" autocomplete="username" placeholder="@alex.noite…" required maxlength="33" autocapitalize="none" spellcheck="false" aria-describedby="discord-error"></div>
           <small id="discord-error" class="error" aria-live="polite"></small>
           <label class="accept"><input type="checkbox" required name="consent" aria-describedby="consent-error">Autorizo a equipe a guardar meus dados para a lista de espera e os avisos de Vermillion.</label>
           <small id="consent-error" class="error" aria-live="polite"></small>
+          <div class="rule-line" aria-hidden="true"></div>
           <button class="cta" type="submit"><span>Confirmar pré-registro</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <div class="error" id="problem" role="alert"></div>
         </form>

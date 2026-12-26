@@ -65,6 +65,7 @@ export function cinema(stage,audio,render){
     render(true)
   }
   function pass(e){
+    if(stage.dataset.scene!=='inicio')return
     if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||reduced.matches)return
     e.preventDefault()
     if(active)return
@@ -99,7 +100,9 @@ export function cinema(stage,audio,render){
     later(4.15,()=>audio.duck(false))
     later(S.time.judgment,finish)
   }
-  stage.querySelector('#inicio .cta').addEventListener('click',pass)
+  for(const link of stage.querySelectorAll('a[href="#cronica"]')){
+    link.addEventListener('click',pass)
+  }
   judgment.querySelector('a').onclick=e=>{e.preventDefault();close()}
   skip.onclick=()=>finish(true)
   window.addEventListener('keydown',e=>{

@@ -16,6 +16,12 @@ export function read(id) {
   return readJSON('pactos/'+id+'.json')
 }
 
+export async function confirmed(id) {
+  // A reserva por si só não comprova que a gravação do cadastro terminou.
+  const claim = await readJSON('firmados/'+id+'.json')
+  return !!(claim?.file && await head(claim.file))
+}
+
 export async function save(user,name,id,pact) {
   const file = 'lista/' + createHash('sha256').update(user).digest('hex') + '.json'
   // Reserva exclusiva antes de salvar. Uma repetição só pode concluir o mesmo cadastro.

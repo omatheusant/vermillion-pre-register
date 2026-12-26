@@ -164,7 +164,8 @@ export function soundtrack(music){
   document.addEventListener('click',e=>{
     const el=e.target.closest(controls+',input[type="checkbox"]')
     if(!el||el.closest('#pacto .oath,#sign-pact')||el.id==='mute'||el.matches('[data-step="-5"]')&&level<=.05)return
-    play('clique')
+    if(el.matches('.accept input:checked')) play('clique',.72,.84)
+    else play('clique')
   },true)
   return {
     play,quiet,

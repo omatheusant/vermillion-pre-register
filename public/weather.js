@@ -1,6 +1,6 @@
 import { blood } from './blood.js'
 import { invitation } from './invitation.js'
-import { londonMist } from './mist.js'
+import { londonMist, wineMist } from './mist.js'
 import { settings as S } from './settings.js'
 import { portrait, banner } from './fabric.js'
 
@@ -133,6 +133,40 @@ export function atmosphere(stage, audio, reduce){
     const edge=fog.createLinearGradient(0,0,0,288)
     edge.addColorStop(0,'transparent');edge.addColorStop(.48,'white');edge.addColorStop(1,'transparent')
     fog.fillStyle=edge;fog.fillRect(0,0,512,288)
+  }
+  const vapor=wineMist(scene,alpha)
+
+  // Coordenadas da janela no PNG, sem incluir os montantes ou a mesa.
+  const beads=Array.from({length:100},()=>({
+    x:random(966,1525),y:random(-30,270),radius:random(.55,1.55),
+    speed:random(9,48),phase:random(0,tau)
+  }))
+  function windowRain(left,ratio,dt,wind){
+    ctx.save()
+    ctx.translate(left,0);ctx.scale(ratio,ratio)
+    ctx.beginPath()
+    for(const [a,b] of [[979,1141],[1174,1354],[1375,1526]]){
+      const bar=x=>74-(x-979)*.127
+      ctx.moveTo(a,0);ctx.lineTo(b,0);ctx.lineTo(b,bar(b));ctx.lineTo(a,bar(a));ctx.closePath()
+      ctx.moveTo(a,bar(a)+20);ctx.lineTo(b,bar(b)+20);ctx.lineTo(b,259);ctx.lineTo(a,259);ctx.closePath()
+    }
+    ctx.clip()
+    ctx.setTransform(scale,0,0,scale,0,0)
+    rain(dt*.68,wind,0,.52)
+    ctx.translate(left,0);ctx.scale(ratio,ratio)
+    for(const d of beads){
+      const v=d.speed*(.04+smooth(Math.sin(t*1.7+d.phase)))
+      d.y+=dt*v
+      if(d.y>305){d.y=-8;d.x=random(970,1525)}
+      const x=d.x+Math.sin(d.y*.08+d.phase)*.85
+      const trail=3+v*.87
+      const glow=ctx.createLinearGradient(x,d.y-trail,x,d.y)
+      glow.addColorStop(0,'transparent');glow.addColorStop(1,'#d8e1ec59')
+      ctx.fillStyle=glow;ctx.fillRect(x-.5,d.y-trail,d.radius,trail)
+      ctx.fillStyle='#f1f4ff9c';ctx.beginPath()
+      ctx.ellipse(x,d.y,d.radius*.67,d.radius,0,0,tau);ctx.fill()
+    }
+    ctx.restore()
   }
   function rain(dt,wind,light,intensity){
     const count=Math.min(drops.length,Math.round(w*h/1300*intensity*(low?.7:1)))
@@ -319,12 +353,7 @@ export function atmosphere(stage, audio, reduce){
       haze(h*.8,h*.48,.49,x*29)
     }else if(id==='pacto'&&!rest){
       const ratio=Math.max(w/1807,h/870), left=w-ratio*1807
-      ctx.save()
-      ctx.beginPath()
-      ctx.rect(left+966*ratio,0,563*ratio,265*ratio)
-      ctx.clip()
-      rain(dt*.68,wind,0,.52)
-      ctx.restore()
+      windowRain(left,ratio,dt,wind)
       ctx.save()
       ctx.translate(left,0)
       ctx.scale(ratio,ratio)
@@ -347,6 +376,19 @@ export function atmosphere(stage, audio, reduce){
           ctx.beginPath();ctx.arc((i*173+drift*(1+i%3))%w,(i*279+t*6+12*Math.sin(t*.56+i))%h,.5+i%3*.35,0,tau);ctx.fill()
         }
       }
+    }
+    if(!rest && ['cronica','pacto','registro','jogo','convite'].includes(id)){
+      if(id==='cronica'){
+        ctx.save()
+        ctx.beginPath()
+        const portraitView=matchMedia('(max-width:900px) and (orientation:portrait)').matches
+        ctx.rect(0,0,w,portraitView?Math.min(540,Math.max(300,innerHeight*.48)):h)
+        ctx.clip()
+        ctx.globalAlpha=.58
+        rain(dt*.84,wind,0,.66)
+        ctx.restore()
+      }
+      vapor(id,t,low)
     }
     if(home&&!rest&&(!passing||elapsed<1.65))effects(passing?elapsed:-1)
     if(sequence&&!rest)curtain(elapsed)

@@ -46,17 +46,17 @@ export function pact(audio) {
     stage.inert=true
     stage.classList.add('signing')
     audio.duck(true)
-    audio.play('pact-confirm')
-    const start=performance.now()
     try {
       const result=await request('sign',{accepted:true})
       if(!result.flow)throw Error()
       if(location.hash!=='#pacto')return
+      audio.play('pact-confirm')
       verdict.textContent='O PACTO FOI FIRMADO.'
-      if(!reduced.matches){
+      if(reduced.matches){
+        await new Promise(resolve=>setTimeout(resolve,1500))
+      }else{
         const animation=verdict.getAnimations()[0]
         if(animation){
-          animation.currentTime=Math.min(260,performance.now()-start)
           await animation.finished.catch(()=>{})
         }
       }

@@ -12,7 +12,7 @@ vercel.cmd env run --environment production --scope omatheusants-projects "--" n
 
 ## Trocar o convite
 
-Em Settings → Environment Variables na Vercel, defina DISCORD_INVITE para Production com o endereço HTTPS do convite de espera e publique novamente. O valor padrão é o convite provisório do portal dos jogadores. Teste em uma nova aba após o deploy. O convite aparece após o registro, sem entrar automaticamente no servidor.
+O endereço da fila de espera fica na constante discord de register.js. A antiga variável DISCORD_INVITE não substitui esse valor. Atualize também a expectativa em server.test.js ao trocar o endereço. O navegador guarda apenas o identificador do fluxo e pede o convite ao servidor após a confirmação ou ao restaurar a sessão. Abas antigas que guardavam somente a URL precisam confirmar o cadastro novamente.
 
 ## Desenvolvimento
 

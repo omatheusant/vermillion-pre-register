@@ -5,8 +5,7 @@ const lifetime = 24 * 60 * 60 * 1000
 const token = () => randomBytes(32).toString('hex')
 const valid = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
 
-const discord = process.env.DISCORD_INVITE || 'https://discord.gg/yFAhVJZHt3'
-if (!/^https:\/\/(?:discord\.gg\/|discord\.com\/invite\/)[\w-]+$/.test(discord)) throw Error('DISCORD_INVITE inválido')
+const discord = 'https://discord.gg/Gfn65VGQm'
 
 export function send(res, status, data) {
   res.writeHead(status, { 'content-type':'application/json; charset=utf-8','cache-control':'no-store' })
@@ -36,6 +35,10 @@ export async function register(req, res, store) {
     return send(res,200,{flow})
   }
   const id = cookie && valid(input?.flow) ? key(cookie,input.flow) : null
+  if (input?.action === 'invite') {
+    if (!id || !await store.confirmed(id)) return send(res,403,{})
+    return send(res,200,{invite:discord})
+  }
   async function acceptance() {
     const pact = id && await store.read(id)
     if (pact?.version === pactVersion && Date.now()-Date.parse(pact.accepted_at)<lifetime) return pact

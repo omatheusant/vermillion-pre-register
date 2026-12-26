@@ -53,9 +53,11 @@ export function site(file) {
   const claim = db.prepare('UPDATE pacts SET discord=? WHERE id=? AND (discord IS NULL OR discord=?)')
   const insert = db.prepare(`INSERT INTO registrations(discord,name,pact_accepted,pact_accepted_at,pact_version)
     VALUES (?,?,1,?,?) ON CONFLICT(discord) DO NOTHING`)
+  const confirmed = db.prepare('SELECT 1 FROM pacts JOIN registrations USING(discord) WHERE pacts.id=?')
   const store = {
     sign(id,pact){ sign.run(id,pact.version,pact.accepted_at) },
     read(id){ return read.get(id) },
+    confirmed(id){ return !!confirmed.get(id) },
     save(user,name,id,pact){
       db.exec('BEGIN IMMEDIATE')
       try {
